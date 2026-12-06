@@ -1,0 +1,178 @@
+{
+  "metadata": {
+    "indicador": "SH.IMM.MEAS",
+    "nombre": "Inmunización contra el sarampión (% de niños entre 12 y 23 meses de edad)",
+    "pais": "Panamá",
+    "codigo_pais": "PA",
+    "unidad": "porcentaje",
+    "fuente": "Banco Mundial (WDI), con datos de OMS y UNICEF",
+    "url_fuente": "https://data.worldbank.org/indicator/SH.IMM.MEAS?locations=PA",
+    "licencia": "CC BY-4.0"
+  },
+  "registros": [
+    {
+      "anio": 1980,
+      "cobertura_sarampion": 71.0
+    },
+    {
+      "anio": 1981,
+      "cobertura_sarampion": 76.0
+    },
+    {
+      "anio": 1982,
+      "cobertura_sarampion": 64.0
+    },
+    {
+      "anio": 1983,
+      "cobertura_sarampion": 85.0
+    },
+    {
+      "anio": 1984,
+      "cobertura_sarampion": 72.0
+    },
+    {
+      "anio": 1985,
+      "cobertura_sarampion": 84.0
+    },
+    {
+      "anio": 1986,
+      "cobertura_sarampion": 74.0
+    },
+    {
+      "anio": 1987,
+      "cobertura_sarampion": 78.0
+    },
+    {
+      "anio": 1988,
+      "cobertura_sarampion": 73.0
+    },
+    {
+      "anio": 1989,
+      "cobertura_sarampion": 73.0
+    },
+    {
+      "anio": 1990,
+      "cobertura_sarampion": 73.0
+    },
+    {
+      "anio": 1991,
+      "cobertura_sarampion": 80.0
+    },
+    {
+      "anio": 1992,
+      "cobertura_sarampion": 76.0
+    },
+    {
+      "anio": 1993,
+      "cobertura_sarampion": 83.0
+    },
+    {
+      "anio": 1994,
+      "cobertura_sarampion": 84.0
+    },
+    {
+      "anio": 1995,
+      "cobertura_sarampion": 84.0
+    },
+    {
+      "anio": 1996,
+      "cobertura_sarampion": 90.0
+    },
+    {
+      "anio": 1997,
+      "cobertura_sarampion": 92.0
+    },
+    {
+      "anio": 1998,
+      "cobertura_sarampion": 96.0
+    },
+    {
+      "anio": 1999,
+      "cobertura_sarampion": 90.0
+    },
+    {
+      "anio": 2000,
+      "cobertura_sarampion": 97.0
+    },
+    {
+      "anio": 2001,
+      "cobertura_sarampion": 95.0
+    },
+    {
+      "anio": 2002,
+      "cobertura_sarampion": 95.0
+    },
+    {
+      "anio": 2003,
+      "cobertura_sarampion": 95.0
+    },
+    {
+      "anio": 2004,
+      "cobertura_sarampion": 97.0
+    },
+    {
+      "anio": 2005,
+      "cobertura_sarampion": 99.0
+    },
+    {
+      "anio": 2006,
+      "cobertura_sarampion": 95.0
+    },
+    {
+      "anio": 2007,
+      "cobertura_sarampion": 95.0
+    },
+    {
+      "anio": 2008,
+      "cobertura_sarampion": 96.0
+    },
+    {
+      "anio": 2009,
+      "cobertura_sarampion": 96.0
+    },
+    {
+      "anio": 2010,
+      "cobertura_sarampion": 97.0
+    },
+    {
+      "anio": 2011,
+      "cobertura_sarampion": 97.0
+    },
+    {
+      "anio": 2012,
+      "cobertura_sarampion": 98.0
+    },
+    {
+      "anio": 2013,
+      "cobertura_sarampion": 92.0
+    },
+    {
+      "anio": 2014,
+      "cobertura_sarampion": 90.0
+    },
+    {
+      "anio": 2015,
+      "cobertura_sarampion": 93.0
+    },
+    {
+      "anio": 2016,
+      "cobertura_sarampion": 95.0
+    },
+    {
+      "anio": 2017,
+      "cobertura_sarampion": 98.0
+    },
+    {
+      "anio": 2018,
+      "cobertura_sarampion": 98.0
+    },
+    {
+      "anio": 2019,
+      "cobertura_sarampion": 97.0
+    },
+    {
+      "anio": 2020,
+      "cobertura_sarampion": 80.0
+    }
+  ]
+}
