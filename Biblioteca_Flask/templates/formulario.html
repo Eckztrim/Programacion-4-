@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="formulario">
+  <h1>{{ 'Editar libro' if editando else 'Agregar libro' }}</h1>
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% for campo, nombre in [('titulo','Título'), ('autor','Autor'), ('genero','Género')] %}
+    <div class="mb-3">
+      <label class="form-label" for="{{ campo }}">{{ nombre }}</label>
+      <input class="form-control {{ 'is-invalid' if errores[campo] }}" id="{{ campo }}" name="{{ campo }}" value="{{ libro.get(campo, '') }}" maxlength="200" required>
+      <div class="invalid-feedback">{{ errores[campo] }}</div>
+    </div>
+    {% endfor %}
+    <div class="mb-4">
+      <label class="form-label" for="leido">Estado de lectura</label>
+      <select class="form-select {{ 'is-invalid' if errores.leido }}" id="leido" name="leido">
+        <option value="no">No leído</option>
+        <option value="si" {% if libro.get('leido') %}selected{% endif %}>Leído</option>
+      </select>
+      <div class="invalid-feedback">{{ errores.leido }}</div>
+    </div>
+    <button class="btn btn-principal">{{ 'Guardar cambios' if editando else 'Agregar libro' }}</button>
+    <a class="btn btn-link" href="{{ url_for('listar') }}">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

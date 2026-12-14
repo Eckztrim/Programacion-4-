@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block contenido %}
+<form class="row g-2 mb-4" method="get" role="search">
+  <div class="col-sm-3"><select class="form-select" name="campo" aria-label="Buscar por">
+    {% for valor, nombre in campos.items() %}<option value="{{ valor }}" {% if valor == campo %}selected{% endif %}>{{ nombre }}</option>{% endfor %}
+  </select></div>
+  <div class="col-sm"><input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Buscar en tu biblioteca" aria-label="Texto a buscar"></div>
+  <div class="col-auto"><button class="btn btn-principal">Buscar</button>
+    {% if q %}<a class="btn btn-link" href="{{ url_for('listar') }}">Ver todos</a>{% endif %}</div>
+</form>
+{% if libros %}
+<p class="text-secondary">{{ libros|length }} libro(s)</p>
+<div class="table-responsive">
+  <table class="table align-middle">
+    <thead><tr><th>Título</th><th>Autor</th><th>Género</th><th>Estado</th><th class="text-end">Acciones</th></tr></thead>
+    <tbody>
+    {% for l in libros %}
+      <tr>
+        <td class="titulo">{{ l.titulo }}</td><td>{{ l.autor }}</td><td>{{ l.genero }}</td>
+        <td><span class="badge {{ 'leido' if l.leido else 'pendiente' }}">{{ 'Leído' if l.leido else 'No leído' }}</span></td>
+        <td class="text-end text-nowrap">
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('editar', libro_id=l.id) }}">Editar</a>
+          <form class="d-inline" method="post" action="{{ url_for('eliminar', libro_id=l.id) }}" data-confirmar="¿Eliminar «{{ l.titulo }}»?">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <button class="btn btn-sm btn-outline-danger">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% elif q %}
+<p>No hay libros que coincidan con «{{ q }}». Prueba con otra palabra u otro campo.</p>
+{% else %}
+<p>Tu biblioteca está vacía. <a href="{{ url_for('agregar') }}">Agrega tu primer libro</a>.</p>
+{% endif %}
+{% endblock %}
