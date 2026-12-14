@@ -1,0 +1,6 @@
+Flask>=3,<4
+Flask-Mail>=0.10,<1
+celery[redis]>=5.4,<6
+redis>=5
+python-dotenv>=1,<2
+gunicorn>=23

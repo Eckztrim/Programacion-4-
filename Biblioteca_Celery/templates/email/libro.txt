@@ -1,0 +1,8 @@
+Hola:
+
+Se ha {{ accion }} un libro en tu biblioteca.
+
+Título: {{ libro.titulo }}
+Autor: {{ libro.autor }}
+Género: {{ libro.genero }}
+Estado: {{ 'Leído' if libro.leido else 'No leído' }}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo_texto %}
+{% block titulo %}{{ 'Editar libro' if editando else 'Agregar libro' }} | Mi biblioteca{% endblock %}
+{% block contenido %}
+<div class="formulario">
+  <h1>{{ 'Editar libro' if editando else 'Agregar libro' }}</h1>
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% for nombre, etiqueta in campos.items() %}
+      {{ campo_texto(nombre, etiqueta, libro.get(nombre, ''), errores.get(nombre)) }}
+    {% endfor %}
+    <div class="mb-4">
+      <label class="form-label" for="leido">Estado de lectura</label>
+      <select class="form-select {% if errores.leido %}is-invalid{% endif %}" id="leido" name="leido">
+        <option value="no">No leído</option>
+        <option value="si" {% if libro.get('leido') %}selected{% endif %}>Leído</option>
+      </select>
+      {% if errores.leido %}<div class="invalid-feedback">{{ errores.leido }}</div>{% endif %}
+    </div>
+    <button class="btn btn-principal">{{ 'Guardar cambios' if editando else 'Agregar libro' }}</button>
+    <a class="btn btn-link" href="{{ url_for('listar') }}">Cancelar</a>
+  </form>
+</div>
+{% endblock %}
