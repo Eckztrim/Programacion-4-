@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import tabla_libros %}
+{% block titulo %}Buscar | Mi biblioteca{% endblock %}
+{% block contenido %}
+<h1>Buscar libros</h1>
+<form class="row g-2 mb-4" method="get" role="search">
+  <div class="col-sm-3"><select class="form-select" name="campo" aria-label="Buscar por">
+    {% for valor, nombre in campos.items() %}
+      <option value="{{ valor }}" {% if valor == campo %}selected{% endif %}>{{ nombre }}</option>
+    {% endfor %}
+  </select></div>
+  <div class="col-sm"><input class="form-control" type="search" name="q" value="{{ q }}" aria-label="Texto a buscar" required></div>
+  <div class="col-auto"><button class="btn btn-principal">Buscar</button></div>
+</form>
+{% if libros %}
+  {{ tabla_libros(libros) }}
+{% elif q %}
+  <p>No hay libros que coincidan con «{{ q }}». Prueba con otra palabra u otro campo.</p>
+{% else %}
+  <p>Elige un campo y escribe lo que quieres encontrar.</p>
+{% endif %}
+{% endblock %}
