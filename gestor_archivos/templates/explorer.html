@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% macro ctx() %}<input type="hidden" name="view" value="{{ view }}"><input type="hidden" name="folder" value="{{ folder_id or '' }}">{% endmacro %}
+{% macro badge(status) %}<span class="badge {{ status }}">{{ status }}</span>{% endmacro %}
+
+{% block content %}
+<nav class="tabs">
+  {% for key, label in [("files","Mis archivos"), ("shared","Compartidos conmigo"), ("trash","Papelera"), ("activity","Actividad")] %}
+    <a href="{{ url_for('web.explorer', view=key) }}" class="{{ 'active' if view == key }}">{{ label }}</a>
+  {% endfor %}
+</nav>
+
+{% if view == "files" %}
+  <p><a href="{{ url_for('web.explorer') }}">Inicio</a>{% for c in crumbs %} / <a href="{{ url_for('web.explorer', folder=c.id) }}">{{ c.name }}</a>{% endfor %}</p>
+
+  <div class="card row">
+    <form method="post" action="{{ url_for('web.upload') }}" enctype="multipart/form-data" class="row">
+      <input type="hidden" name="folder_id" value="{{ folder_id or '' }}">
+      <input type="file" name="file" required><button>Subir</button>
+    </form>
+    <form method="post" action="{{ url_for('web.new_folder') }}" class="row">
+      <input type="hidden" name="parent_id" value="{{ folder_id or '' }}">
+      <input name="name" placeholder="Nueva carpeta" maxlength="100" required><button class="ghost">Crear carpeta</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <table>
+      <tr><th>Nombre</th><th>Tamaño</th><th>Escaneo</th><th>Acciones</th></tr>
+      {% for d in listing.folders %}
+        <tr><td colspan="4">📂 <a href="{{ url_for('web.explorer', folder=d.id) }}">{{ d.name }}</a></td></tr>
+      {% endfor %}
+      {% for f in listing.files %}
+        <tr>
+          <td>📄 {{ f.original_name }}<div class="muted">{{ f.sha256[:12] ~ '…' if f.sha256 else 'calculando hash…' }}</div></td>
+          <td>{{ f.size | filesize }}</td>
+          <td>{{ badge(f.scan_status) }}</td>
+          <td>
+            <a href="{{ url_for('web.download', file_id=f.id) }}">Descargar</a>
+            <details><summary>Renombrar</summary>
+              <form method="post" action="{{ url_for('web.rename', file_id=f.id) }}">{{ ctx() }}<input name="name" value="{{ f.original_name }}" required><button class="ghost">Guardar</button></form>
+            </details>
+            <details><summary>Compartir</summary>
+              <form method="post" action="{{ url_for('web.share_link', file_id=f.id) }}">{{ ctx() }}
+                <select name="ttl"><option value="600">10 min</option><option value="3600" selected>1 hora</option><option value="86400">24 horas</option></select>
+                <button class="ghost">Crear enlace</button></form>
+              <form method="post" action="{{ url_for('web.share_user', file_id=f.id) }}">{{ ctx() }}<input name="username" placeholder="usuario" required><button class="ghost">Con usuario</button></form>
+            </details>
+            <form method="post" action="{{ url_for('web.trash', file_id=f.id) }}">{{ ctx() }}<button class="danger">Papelera</button></form>
+          </td>
+        </tr>
+      {% endfor %}
+      {% if not listing.folders and not listing.files %}<tr><td colspan="4" class="muted">Carpeta vacía</td></tr>{% endif %}
+    </table>
+  </div>
+
+{% elif view == "shared" %}
+  <div class="card"><table>
+    <tr><th>Nombre</th><th>Dueño</th><th>Tamaño</th><th></th></tr>
+    {% for f in files %}
+      <tr><td>📄 {{ f.original_name }}</td><td>{{ f.owner }}</td><td>{{ f.size | filesize }}</td>
+          <td><a href="{{ url_for('web.download', file_id=f.id) }}">Descargar</a></td></tr>
+    {% else %}<tr><td colspan="4" class="muted">Nadie ha compartido archivos contigo</td></tr>{% endfor %}
+  </table></div>
+
+{% elif view == "trash" %}
+  <div class="card"><table>
+    <tr><th>Nombre</th><th>Tamaño</th><th></th></tr>
+    {% for f in files %}
+      <tr><td>📄 {{ f.original_name }}</td><td>{{ f.size | filesize }}</td>
+        <td class="row">
+          <form method="post" action="{{ url_for('web.restore', file_id=f.id) }}">{{ ctx() }}<button class="ghost">Restaurar</button></form>
+          <form method="post" action="{{ url_for('web.purge', file_id=f.id) }}">{{ ctx() }}<button class="danger">Eliminar definitivamente</button></form>
+        </td></tr>
+    {% else %}<tr><td colspan="3" class="muted">La papelera está vacía</td></tr>{% endfor %}
+  </table></div>
+
+{% else %}
+  <div class="card"><table>
+    <tr><th>Fecha (UTC)</th><th>Acción</th><th>Archivo</th></tr>
+    {% for e in events %}
+      <tr><td class="muted">{{ e.at[:19].replace('T', ' ') }}</td><td>{{ e.action }}</td><td>{{ e.file_id or '' }}</td></tr>
+    {% else %}<tr><td colspan="3" class="muted">Sin actividad</td></tr>{% endfor %}
+  </table></div>
+{% endif %}
+{% endblock %}

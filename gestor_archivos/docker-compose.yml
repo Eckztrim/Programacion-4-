@@ -1,0 +1,8 @@
+# Bases de datos externas (SQLite no necesita servidor)
+services:
+  mongo:
+    image: mongo:7
+    ports: ["27017:27017"]
+  keydb:
+    image: eqalpha/keydb
+    ports: ["6379:6379"]

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Crear cuenta' if mode == 'register' else 'Iniciar sesión' }}{% endblock %}
+{% block content %}
+<div class="card auth">
+  <h2>{{ 'Crear cuenta' if mode == 'register' else 'Iniciar sesión' }}</h2>
+  <form method="post">
+    <input name="username" placeholder="Usuario" required autofocus>
+    <input name="password" type="password" placeholder="Contraseña (mín. 8)" required>
+    <button style="width:100%">{{ 'Registrarme' if mode == 'register' else 'Entrar' }}</button>
+  </form>
+  <p class="muted">
+    {% if mode == 'register' %}¿Ya tienes cuenta? <a href="{{ url_for('web.login') }}">Inicia sesión</a>
+    {% else %}¿No tienes cuenta? <a href="{{ url_for('web.register') }}">Regístrate</a>{% endif %}
+  </p>
+</div>
+{% endblock %}
