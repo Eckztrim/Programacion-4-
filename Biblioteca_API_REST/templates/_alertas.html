@@ -1,0 +1,3 @@
+{% for categoria, mensaje in get_flashed_messages(with_categories=true) %}
+  <div class="alert alert-{{ categoria }}" role="alert">{{ mensaje }}</div>
+{% endfor %}

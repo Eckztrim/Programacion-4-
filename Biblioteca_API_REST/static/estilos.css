@@ -1,0 +1,12 @@
+body { background: #f5f7f6; color: #1d2b27; }
+.cabecera { background: #1f4d3f; padding: 1rem 0; border-bottom: 6px solid #c59b45; }
+.marca, h1 { font-family: Literata, Georgia, serif; font-weight: 700; }
+.marca { color: #fff; font-size: 1.6rem; text-decoration: none; }
+h1 { font-size: 1.6rem; margin-bottom: 1.25rem; }
+.titulo { font-family: Literata, Georgia, serif; font-weight: 700; }
+.btn-principal, .btn-principal:hover { background: #1f4d3f; color: #fff; }
+.badge.leido { background: #1f4d3f; }
+.badge.pendiente { background: #f0e2bd; color: #4d3a0c; }
+.formulario { max-width: 34rem; }
+.enlace { color: #dce8e3; text-decoration: none; }
+.enlace:hover, .enlace.activo { color: #fff; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: #c59b45; }

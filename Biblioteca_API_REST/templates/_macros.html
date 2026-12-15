@@ -1,0 +1,28 @@
+{% macro tabla_libros(libros) %}
+<p class="text-secondary">{{ libros|length }} {{ 'libro' if libros|length == 1 else 'libros' }}</p>
+<div class="table-responsive">
+  <table class="table align-middle">
+    <thead><tr><th>Título</th><th>Autor</th><th>Género</th><th>Estado</th><th class="text-end">Acciones</th></tr></thead>
+    <tbody>
+    {% for l in libros %}
+      <tr>
+        <td class="titulo">{{ l.titulo }}</td><td>{{ l.autor }}</td><td>{{ l.genero }}</td>
+        <td><span class="badge {{ 'leido' if l.leido else 'pendiente' }}">{{ 'Leído' if l.leido else 'No leído' }}</span></td>
+        <td class="text-end text-nowrap">
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('editar', libro_id=l.id) }}">Editar</a>
+          <a class="btn btn-sm btn-outline-danger" href="{{ url_for('eliminar', libro_id=l.id) }}">Eliminar</a>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endmacro %}
+
+{% macro campo_texto(nombre, etiqueta, valor, error) %}
+<div class="mb-3">
+  <label class="form-label" for="{{ nombre }}">{{ etiqueta }}</label>
+  <input class="form-control {% if error %}is-invalid{% endif %}" id="{{ nombre }}" name="{{ nombre }}" value="{{ valor }}" maxlength="200" required>
+  {% if error %}<div class="invalid-feedback">{{ error }}</div>{% endif %}
+</div>
+{% endmacro %}
